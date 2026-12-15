@@ -1,0 +1,47 @@
+{
+  "name": "indian-folk-talkies",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx src/db/seed.ts"
+  },
+  "dependencies": {
+    "@neon/ai-sdk-provider": "latest",
+    "@neon/auth": "latest",
+    "@neon/config": "^1.14.17",
+    "@neon/env": "^2.1.20",
+    "@neon/functions": "latest",
+    "@neon/realtime": "latest",
+    "@neon/realtime-drizzle": "latest",
+    "@neon/realtime-react": "latest",
+    "@neondatabase/serverless": "^1.2.2",
+    "ai": "latest",
+    "drizzle-orm": "latest",
+    "hono": "latest",
+    "lucide-react": "latest",
+    "motion": "^15.0.2",
+    "next": "^16.1.0",
+    "pg": "latest",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "server-only": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "dotenv": "latest",
+    "drizzle-kit": "latest",
+    "tailwindcss": "^4.0.0",
+    "tsx": "latest",
+    "typescript": "^5.7.0"
+  }
+}

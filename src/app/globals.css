@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+:root {
+  /* Warm Apple Titanium Cinema Palette */
+  --canvas-obsidian: #0b0a09;
+  --canvas-graphite: #131210;
+  --surface-titanium: #1a1816;
+  --canvas-porcelain: #f7f4ee;
+  --surface-white: #ffffff;
+
+  /* Ink Hierarchy */
+  --ink-on-dark: #f7f4ee;
+  --ink-secondary-dark: rgba(247, 244, 238, 0.68);
+  --ink-muted-dark: rgba(247, 244, 238, 0.46);
+  --ink-on-light: #181614;
+  --ink-secondary-light: #5c564f;
+
+  /* Cinema Accents */
+  --accent-vermilion: #e05a36;
+  --accent-vermilion-hover: #c94b29;
+  --accent-vermilion-light-bg: #c24120;
+  --accent-champagne: #d4af7a;
+  --accent-olive: #7e9a62;
+
+  /* Optical Hairlines */
+  --hairline-dark: rgba(246, 238, 224, 0.11);
+  --hairline-light: rgba(24, 22, 20, 0.08);
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: 1.55;
+  scroll-behavior: smooth;
+  background-color: var(--canvas-obsidian);
+  color: var(--ink-on-dark);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--canvas-obsidian);
+  color: var(--ink-on-dark);
+  overflow-x: hidden;
+}
+
+/* =========================================================================
+   APPLE OPTICAL TYPOGRAPHY SCALE (Fraunces Optical Serif + Jakarta Sans)
+   Size-specific negative tracking on large text, inverse leading, +tracking on captions
+   ========================================================================= */
+.apple-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6.4vw, 5.25rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 45, "WONK" 0;
+}
+
+.apple-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -0.024em;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+}
+
+.apple-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.016em;
+  font-optical-sizing: auto;
+}
+
+.apple-body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.62;
+  letter-spacing: 0;
+}
+
+.apple-caption {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* =========================================================================
+   TRANSLUCENT MATERIALS & WARM TITANIUM DEPTH (§12)
+   ========================================================================= */
+.glass-chrome {
+  background: rgba(14, 13, 12, 0.74);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: inset 0 -1px 0 rgba(246, 238, 224, 0.08);
+}
+
+.glass-surface {
+  background: linear-gradient(
+    160deg,
+    rgba(32, 29, 26, 0.72) 0%,
+    rgba(20, 18, 16, 0.78) 100%
+  );
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(246, 238, 224, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 236, 0.14),
+    0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+.glass-sheet {
+  background: rgba(22, 20, 18, 0.88);
+  backdrop-filter: blur(40px) saturate(190%);
+  -webkit-backdrop-filter: blur(40px) saturate(190%);
+  border: 1px solid rgba(246, 238, 224, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 236, 0.2),
+    0 36px 90px rgba(0, 0, 0, 0.7);
+}
+
+.apple-card-dark {
+  background: linear-gradient(165deg, #191715 0%, #121110 100%);
+  border: 1px solid rgba(246, 238, 224, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 236, 0.07),
+    0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.apple-card-light {
+  background: #ffffff;
+  border: 1px solid rgba(24, 22, 20, 0.07);
+  box-shadow: 0 6px 24px rgba(24, 22, 20, 0.05);
+}
+
+/* Accent Gradient Text for Signature Moments */
+.text-cinema-gold {
+  background: linear-gradient(120deg, #f3d5a5 0%, #e05a36 55%, #d4af7a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =========================================================================
+   INSTANT POINTER-DOWN FEEDBACK (§1)
+   ========================================================================= */
+.pressable {
+  transition:
+    transform 120ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 160ms ease;
+  touch-action: manipulation;
+}
+
+.pressable:active {
+  transform: scale(0.972);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-vermilion);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--accent-vermilion);
+  color: #ffffff;
+}
+
+/* =========================================================================
+   ACCESSIBILITY PREFERENCES (§14)
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pressable,
+  .pressable:active {
+    transform: none !important;
+    transition: opacity 160ms ease, background-color 160ms ease !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-chrome,
+  .glass-surface,
+  .glass-sheet {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #161513 !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .glass-chrome,
+  .glass-surface,
+  .glass-sheet,
+  .apple-card-dark {
+    background: #0b0a09 !important;
+    border-color: rgba(255, 255, 255, 0.55) !important;
+  }
+  .apple-card-light {
+    background: #ffffff !important;
+    border-color: #181614 !important;
+  }
+}
