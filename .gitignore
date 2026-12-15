@@ -4,3 +4,4 @@ node_modules
 .neon
 next-env.d.ts
 .agents
+.vercel
